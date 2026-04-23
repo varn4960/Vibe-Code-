@@ -1,0 +1,16 @@
+{
+  "hooks": {
+    "PostToolUse": [
+      {
+        "matcher": "Edit|Write",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "{ read -r json; f=$(echo \"$json\" | jq -r '.tool_input.file_path // .tool_response.filePath // empty'); [ -z \"$f\" ] && exit 0; grep -q \"@prisma/\" \"$f\" 2>/dev/null && sed -i '' \"s|from '@prisma/[^']*'|from '@/generated/prisma'|g; s|from \\\"@prisma/[^\\\"]*\\\"|from \\\"@/generated/prisma\\\"|g\" \"$f\" && echo \"Rewrote @prisma/ imports in $f\" || true; }",
+            "statusMessage": "Redirecting @prisma/ imports..."
+          }
+        ]
+      }
+    ]
+  }
+}
